@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Birthday Surprise for Farah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(circle at top,#fff1f8,#f4eaff 55%,#e8ddff);font-family:Georgia,serif;color:#633b70;text-align:center}
+.card{width:min(92vw,520px);padding:34px 24px 30px;border:1px solid #fff;border-radius:28px;background:#ffffffc9;box-shadow:0 18px 55px #7b4b8830;position:relative;z-index:2}
+.kicker{font:600 12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#b36a9e}.title{font-size:clamp(35px,9vw,54px);margin:12px 0 8px;color:#9a4f8a}.sub{font:15px Arial,sans-serif;line-height:1.6;color:#795e83}
+.gift{font-size:100px;cursor:pointer;display:inline-block;margin:18px 0 8px;filter:drop-shadow(0 9px 8px #a76a9a40);animation:bob 2s infinite ease-in-out;user-select:none}.gift:focus{outline:2px solid #c27bb3;border-radius:18px}@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+button{border:0;border-radius:30px;padding:13px 25px;background:linear-gradient(100deg,#d77eae,#9270d6);color:white;font:600 15px Arial,sans-serif;box-shadow:0 7px 18px #a56ca844;cursor:pointer}button:hover{filter:brightness(1.05)}
+.hidden{display:none}.message{margin:22px auto 0;max-width:390px;font-size:19px;line-height:1.7;animation:appear .8s ease both}.signature{font:italic 17px Georgia,serif;color:#a45591;margin-top:16px}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.float{position:fixed;bottom:-40px;opacity:.65;animation:rise linear infinite;pointer-events:none}@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.footer{font:11px Arial,sans-serif;color:#a184ad;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="kicker">A little surprise for you</div>
+  <h1 class="title">Farah 💗</h1>
+  <p class="sub">Someone special deserves a little extra happiness today.</p>
+  <div class="gift" role="button" tabindex="0" aria-label="Open birthday gift" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGift()}">🎁</div>
+  <div><button id="openBtn" onclick="openGift()">Open your surprise ✨</button></div>
+  <div id="message" class="hidden">
+    <div style="font-size:54px;margin-top:20px">🎂🌷🎉</div>
+    <h2 style="color:#a34f8d;font-size:30px;margin:8px 0">Happy Birthday, Farah!</h2>
+    <div class="message">May your days be filled with smiles, your heart with peace, and your life with endless happiness. Keep shining and keep smiling. You deserve all the beautiful things life has to offer. 💕</div>
+    <div class="signature">With lots of love, your family ❤️</div>
+  </div>
+  <div class="footer">Made with love · Have the loveliest birthday!</div>
+</div>
+<script>
+function openGift(){document.getElementById('message').classList.remove('hidden');document.getElementById('openBtn').textContent='Surprise opened! 💖';document.querySelector('.gift').textContent='💝';document.getElementById('openBtn').disabled=true;for(let i=0;i<28;i++){let e=document.createElement('div');e.className='float';e.textContent=['💗','✨','🌸','💕','🎊'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(4+Math.random()*5)+'s';e.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)}}
+</script>
+</body></html>
